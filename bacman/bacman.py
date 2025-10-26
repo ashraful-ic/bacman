@@ -16,7 +16,7 @@ from datetime import datetime, timedelta
 
 from boto.s3.key import Key
 
-from utils import is_positive_number
+from .utils import is_positive_number
 
 
 class BacMan:
@@ -133,7 +133,7 @@ class BacMan:
         try:
             subprocess.call(self.get_command(path), shell=True)
             return path
-        except Exception, e:
+        except Exception as e:
             # TODO: Send mail to alert settings.admin
             logger.exception(e)
             raise e
